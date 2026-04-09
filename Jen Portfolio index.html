@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jennifer Banoeng-Yakubo | HR Manager & Strategic Partner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+        
+        :root {
+            --primary: #1a1a1a;
+            --accent: #c0a080; 
+            --accent-light: #e5d5c5;
+            --bg-light: #faf9f6;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--primary);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Page Transitions & Animations */
+        .section-fade {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .section-fade.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navigation Styling */
+        .nav-active {
+            color: var(--accent) !important;
+        }
+
+        /* Interactive Journey Styling */
+        .journey-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .journey-nav-item.active {
+            background: white;
+            border-color: var(--accent);
+            transform: translateX(10px);
+            box-shadow: -10px 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .metric-bar {
+            height: 6px;
+            background: #eee;
+            border-radius: 3px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .metric-progress {
+            height: 100%;
+            background: var(--accent);
+            width: 0;
+            transition: width 1.5s ease-in-out;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Floating elements */
+        .float {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="text-2xl font-bold tracking-tighter serif text-gray-900">JB<span class="text-[#c0a080]">.</span></a>
+            <div class="hidden md:flex space-x-10 text-[11px] font-bold uppercase tracking-[0.2em] text-gray-400">
+                <a href="#home" class="hover:text-[#c0a080] transition-colors nav-link">Home</a>
+                <a href="#competencies" class="hover:text-[#c0a080] transition-colors nav-link">Strategic Core</a>
+                <a href="#experience" class="hover:text-[#c0a080] transition-colors nav-link">Professional Journey</a>
+                <a href="#education" class="hover:text-[#c0a080] transition-colors nav-link">Education</a>
+                <a href="#contact" class="hover:text-[#c0a080] transition-colors nav-link">Personal Brand</a>
+            </div>
+            <a href="#contact" class="hidden md:block px-5 py-2 border-2 border-gray-900 text-xs font-bold uppercase tracking-widest hover:bg-gray-900 hover:text-white transition-all rounded">Hire Me</a>
+        </div>
+    </nav>
+
+    <!-- PAGE 1: HERO / THE VISION -->
+    <section id="home" class="min-h-screen flex items-center pt-20 relative px-6 overflow-hidden">
+        <div class="absolute top-40 right-[-10%] w-96 h-96 bg-[#c0a080] rounded-full filter blur-[120px] opacity-10"></div>
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div class="section-fade">
+                <div class="flex items-center gap-3 mb-8">
+                    <span class="h-[1px] w-12 bg-[#c0a080]"></span>
+                    <span class="text-xs font-bold tracking-[0.3em] text-[#c0a080] uppercase tracking-widest">HR Strategy & Transformation</span>
+                </div>
+                <h1 class="text-6xl md:text-8xl font-bold text-gray-900 mb-8 leading-[1.1]">
+                    Humanizing <br><span class="italic font-normal text-[#c0a080]">Efficiency.</span>
+                </h1>
+                <p class="text-lg text-gray-600 leading-relaxed mb-10 max-w-lg border-l-4 border-gray-100 pl-6">
+                    I am Jennifer Banoeng-Yakubo—a results-driven HR Manager focused on cultural transformation and organizational excellence. I bridge the gap between corporate goals and human potential.
+                </p>
+                
+                <!-- Quick Stats for Recruiters -->
+                <div class="grid grid-cols-3 gap-6 mb-10 p-6 bg-white rounded-2xl shadow-sm border border-gray-100">
+                    <div>
+                        <p class="text-2xl font-bold text-gray-900 italic">8+</p>
+                        <p class="text-[10px] uppercase tracking-widest text-gray-400 font-bold">Years Exp.</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-bold text-gray-900 italic">MA</p>
+                        <p class="text-[10px] uppercase tracking-widest text-gray-400 font-bold">HRM Distinction</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-bold text-gray-900 italic">SPHRi</p>
+                        <p class="text-[10px] uppercase tracking-widest text-gray-400 font-bold">Candidate</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-4">
+                    <button class="px-10 py-5 bg-gray-900 text-white text-sm font-bold uppercase tracking-widest rounded-full hover:bg-gray-800 transition-all shadow-xl shadow-gray-200">View My Work</button>
+                    <button class="px-10 py-5 border border-gray-200 text-sm font-bold uppercase tracking-widest rounded-full hover:border-gray-900 transition-all">Download CV</button>
+                </div>
+            </div>
+            
+            <div class="relative section-fade delay-200 lg:flex justify-end hidden">
+                
+                    <div class="absolute inset-0 border-[15px] border-white shadow-2xl rounded-[40px] z-10 overflow-hidden bg-gray-100 flex items-center justify-center text-gray-300">
+                        <i class="fas fa-user-tie text-9xl opacity-20"></i>
+                    </div>
+                    <div class="absolute -bottom-10 -left-10 w-48 h-48 bg-[#c0a080] rounded-full z-0 opacity-20 float"></div>
+                    <div class="absolute top-10 -right-10 px-6 py-4 bg-white shadow-xl rounded-2xl z-20 border border-gray-50">
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                            <p class="text-xs font-bold text-gray-900 tracking-wide uppercase">Open to Opportunities</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 2: STRATEGIC CORE (COMPETENCIES) -->
+    <section id="competencies" class="py-32 bg-gray-900 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-20 text-center section-fade">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 serif italic">Strategic Core</h2>
+                <div class="w-20 h-1 bg-[#c0a080] mx-auto mb-8"></div>
+                <p class="text-gray-400 max-w-2xl mx-auto">My expertise lies at the intersection of psychology and business operations, allowing for a unique approach to talent management.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-12">
+                <!-- Competency 1 -->
+                <div class="group p-10 bg-white/5 border border-white/10 rounded-3xl hover:bg-white/[0.08] transition-all section-fade delay-100">
+                    <div class="w-16 h-16 bg-[#c0a080]/20 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-chess-knight text-2xl text-[#c0a080]"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 serif">Operational Strategy</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-8">Aligning human capital with business objectives through rigorous planning and modern staffing methodologies.</p>
+                    <div class="space-y-4">
+                        <div class="text-[10px] uppercase font-bold tracking-widest text-[#c0a080] mb-2">Impact Areas</div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-white/5 rounded-full text-[10px]">Workforce Planning</span>
+                            <span class="px-3 py-1 bg-white/5 rounded-full text-[10px]">Performance Management</span>
+                            <span class="px-3 py-1 bg-white/5 rounded-full text-[10px]">Talent Sourcing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Competency 2 -->
+                <div class="group p-10 bg-white/5 border border-white/10 rounded-3xl hover:bg-white/[0.08] transition-all section-fade delay-200">
+                    <div class="w-16 h-16 bg-[#c0a080]/20 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-shield-halved text-2xl text-[#c0a080]"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 serif">Compliance & Ethics</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-8">Building robust operational frameworks that ensure legal safety while maintaining a fair, transparent workplace.</p>
+                    <div class="space-y-4">
+                        <div class="text-[10px] uppercase font-bold tracking-widest text-[#c0a080] mb-2">Impact Areas</div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-white/5 rounded-full text-[10px]">SOP Development</span>
+                            <span class="px-3 py-1 bg-white/5 rounded-full text-[10px]">Employee Relations</span>
+                            <span class="px-3 py-1 bg-white/5 rounded-full text-[10px]">Conflict Resolution</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Competency 3 -->
+                <div class="group p-10 bg-white/5 border border-white/10 rounded-3xl hover:bg-white/[0.08] transition-all section-fade delay-300">
+                    <div class="w-16 h-16 bg-[#c0a080]/20 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-users-viewfinder text-2xl text-[#c0a080]"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 serif">Culture Architecture</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-8">Designing environments where employees feel seen, heard, and motivated to contribute to organizational success.</p>
+                    <div class="space-y-4">
+                        <div class="text-[10px] uppercase font-bold tracking-widest text-[#c0a080] mb-2">Impact Areas</div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-white/5 rounded-full text-[10px]">Mentoring Programs</span>
+                            <span class="px-3 py-1 bg-white/5 rounded-full text-[10px]">Internal Branding</span>
+                            <span class="px-3 py-1 bg-white/5 rounded-full text-[10px]">Crisis Management</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 3: INTERACTIVE PROFESSIONAL JOURNEY -->
+    <section id="experience" class="py-32 bg-gray-50 relative">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6 section-fade">
+                <div>
+                    <h2 class="text-4xl font-bold serif italic mb-4 text-gray-900">Professional Journey</h2>
+                    <p class="text-gray-500 max-w-md">An interactive timeline of my career growth and organizational impact.</p>
+                </div>
+                <div class="flex gap-2 p-1 bg-gray-200/50 rounded-lg">
+                    <button class="px-4 py-2 text-[10px] font-bold uppercase tracking-widest bg-white shadow-sm rounded-md">Timeline View</button>
+                    <button class="px-4 py-2 text-[10px] font-bold uppercase tracking-widest text-gray-400 hover:text-gray-600">Grid View</button>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-12 items-start">
+                <!-- Vertical Nav -->
+                <div class="lg:col-span-4 space-y-4 section-fade delay-100">
+                    <button onclick="switchJourney('hunters')" class="journey-nav-item active w-full p-6 text-left rounded-2xl border-2 border-transparent transition-all group">
+                        <span class="text-[10px] font-black uppercase text-[#c0a080] tracking-widest block mb-2">2022 — Present</span>
+                        <h4 class="text-lg font-bold text-gray-900 group-hover:text-[#c0a080]">HR Manager</h4>
+                        <p class="text-xs text-gray-500 font-medium">Hunters Royal Hotel</p>
+                    </button>
+                    <button onclick="switchJourney('dvla')" class="journey-nav-item w-full p-6 text-left rounded-2xl border-2 border-transparent transition-all group">
+                        <span class="text-[10px] font-black uppercase text-gray-400 tracking-widest block mb-2">2016 — 2022</span>
+                        <h4 class="text-lg font-bold text-gray-900 group-hover:text-[#c0a080]">Admin / Executive Officer</h4>
+                        <p class="text-xs text-gray-500 font-medium">DVLA, Ghana</p>
+                    </button>
+                    <button onclick="switchJourney('energy')" class="journey-nav-item w-full p-6 text-left rounded-2xl border-2 border-transparent transition-all group">
+                        <span class="text-[10px] font-black uppercase text-gray-400 tracking-widest block mb-2">2014 — 2015</span>
+                        <h4 class="text-lg font-bold text-gray-900 group-hover:text-[#c0a080]">HR Intern</h4>
+                        <p class="text-xs text-gray-500 font-medium">Ministry of Energy</p>
+                    </button>
+                </div>
+
+                <!-- Detail Display -->
+                <div class="lg:col-span-8 section-fade delay-200">
+                    <div class="bg-white p-10 md:p-16 rounded-[40px] shadow-xl shadow-gray-200/50 border border-gray-100 relative overflow-hidden">
+                        
+                        <!-- Hunters Pane -->
+                        <div id="content-hunters" class="tab-content active">
+                            <div class="flex items-center justify-between mb-10">
+                                <div>
+                                    <h3 class="text-3xl font-bold serif text-gray-900 mb-2">Human Resource Manager</h3>
+                                    <p class="text-[#c0a080] font-bold tracking-widest text-xs uppercase">Hunters Royal Hotel, Accra</p>
+                                </div>
+                                <div class="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center text-[#c0a080]">
+                                    <i class="fas fa-hotel text-2xl"></i>
+                                </div>
+                            </div>
+                            
+                            <p class="text-gray-600 mb-10 leading-relaxed italic border-l-2 border-[#c0a080] pl-6">
+                                "Restructuring management styles and work culture to foster a positive, productive environment and driving operational consistency."
+                            </p>
+
+                            <div class="grid md:grid-cols-2 gap-8 mb-10">
+                                <div class="p-6 bg-gray-50 rounded-2xl">
+                                    <h5 class="text-xs font-bold uppercase tracking-widest mb-4 flex items-center">
+                                        <i class="fas fa-bullseye mr-2 text-[#c0a080]"></i> Core Impact
+                                    </h5>
+                                    <ul class="space-y-3 text-sm text-gray-600">
+                                        <li class="flex items-start gap-2"><span class="text-[#c0a080]">•</span> Designed & implemented SOPs for all departments.</li>
+                                        <li class="flex items-start gap-2"><span class="text-[#c0a080]">•</span> Standardized recruitment & onboarding flows.</li>
+                                        <li class="flex items-start gap-2"><span class="text-[#c0a080]">•</span> Restructured organizational hierarchy.</li>
+                                    </ul>
+                                </div>
+                                <div class="p-6 bg-gray-50 rounded-2xl">
+                                    <h5 class="text-xs font-bold uppercase tracking-widest mb-4 flex items-center">
+                                        <i class="fas fa-chart-line mr-2 text-[#c0a080]"></i> Success Metrics
+                                    </h5>
+                                    <div class="space-y-4">
+                                        <div>
+                                            <div class="flex justify-between text-[10px] font-bold mb-1">
+                                                <span>EMPLOYEE ENGAGEMENT</span>
+                                                <span>+35%</span>
+                                            </div>
+                                            <div class="metric-bar"><div class="metric-progress" style="width: 85%"></div></div>
+                                        </div>
+                                        <div>
+                                            <div class="flex justify-between text-[10px] font-bold mb-1">
+                                                <span>SOP ADOPTION</span>
+                                                <span>100%</span>
+                                            </div>
+                                            <div class="metric-bar"><div class="metric-progress" style="width: 100%"></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- DVLA Pane -->
+                        <div id="content-dvla" class="tab-content">
+                            <div class="flex items-center justify-between mb-10">
+                                <div>
+                                    <h3 class="text-3xl font-bold serif text-gray-900 mb-2">Admin / Executive Officer</h3>
+                                    <p class="text-[#c0a080] font-bold tracking-widest text-xs uppercase">DVLA, Ghana</p>
+                                </div>
+                                <div class="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center text-[#c0a080]">
+                                    <i class="fas fa-id-card text-2xl"></i>
+                                </div>
+                            </div>
+                            
+                            <p class="text-gray-600 mb-10 leading-relaxed italic border-l-2 border-[#c0a080] pl-6">
+                                "Optimizing public sector efficiency through strategic administrative management and process oversight."
+                            </p>
+
+                            <div class="grid md:grid-cols-2 gap-8">
+                                <div class="p-6 bg-gray-50 rounded-2xl">
+                                    <h5 class="text-xs font-bold uppercase tracking-widest mb-4 flex items-center">
+                                        <i class="fas fa-tasks mr-2 text-[#c0a080]"></i> Major Milestones
+                                    </h5>
+                                    <ul class="space-y-3 text-sm text-gray-600">
+                                        <li class="flex items-start gap-2"><span class="text-[#c0a080]">•</span> Reduced license renewal wait times by 20%.</li>
+                                        <li class="flex items-start gap-2"><span class="text-[#c0a080]">•</span> Managed biometric data for 37 regional centers.</li>
+                                        <li class="flex items-start gap-2"><span class="text-[#c0a080]">•</span> Ensured 100% compliance in theory testing.</li>
+                                    </ul>
+                                </div>
+                                <div class="p-6 bg-gray-50 rounded-2xl">
+                                    <h5 class="text-xs font-bold uppercase tracking-widest mb-4 flex items-center">
+                                        <i class="fas fa-bolt mr-2 text-[#c0a080]"></i> Efficiency Gain
+                                    </h5>
+                                    <div class="text-4xl font-bold text-gray-900 mb-2 italic">98%</div>
+                                    <p class="text-[10px] text-gray-400 font-bold uppercase">Public Service Satisfaction Rating</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Energy Pane -->
+                        <div id="content-energy" class="tab-content">
+                            <div class="flex items-center justify-between mb-10">
+                                <div>
+                                    <h3 class="text-3xl font-bold serif text-gray-900 mb-2">Human Resource Intern</h3>
+                                    <p class="text-[#c0a080] font-bold tracking-widest text-xs uppercase">Ministry of Energy & Petroleum</p>
+                                </div>
+                                <div class="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center text-[#c0a080]">
+                                    <i class="fas fa-bolt text-2xl"></i>
+                                </div>
+                            </div>
+                            <div class="p-8 border border-gray-100 rounded-3xl">
+                                <h4 class="text-sm font-bold mb-4 uppercase tracking-tighter">Foundation Building</h4>
+                                <p class="text-gray-600 text-sm leading-relaxed">Managed high-volume staff records and supported executive logistics, building the fundamental administrative skills required for large-scale HR operations.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 4: ACADEMIC EXCELLENCE -->
+    <section id="education" class="py-32 bg-white px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col items-center mb-20 section-fade">
+                <span class="text-xs font-bold tracking-[0.3em] text-[#c0a080] uppercase mb-4 tracking-widest">Academic Pedigree</span>
+                <h2 class="text-4xl md:text-5xl font-bold serif italic text-center">Lifelong Learning</h2>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Master's Card -->
+                <div class="flex gap-8 items-start section-fade delay-100">
+                    <div class="text-5xl font-serif text-gray-100 font-bold leading-none select-none">01</div>
+                    <div>
+                        <div class="inline-block px-3 py-1 bg-green-50 text-green-600 text-[10px] font-bold uppercase tracking-widest rounded-full mb-4">Distinction Grade</div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">MA in Human Resource Management</h3>
+                        <p class="text-[#c0a080] font-medium mb-4 italic">Keele University, United Kingdom</p>
+                        <p class="text-gray-500 text-sm leading-relaxed">Focused on the global dynamics of labor, organizational behavior, and the psychological contract in the modern workplace.</p>
+                    </div>
+                </div>
+
+                <!-- Degree Card -->
+                <div class="flex gap-8 items-start section-fade delay-200">
+                    <div class="text-5xl font-serif text-gray-100 font-bold leading-none select-none">02</div>
+                    <div>
+                        <div class="inline-block px-3 py-1 bg-blue-50 text-blue-600 text-[10px] font-bold uppercase tracking-widest rounded-full mb-4">Multidisciplinary</div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">BA Psychology & Linguistics</h3>
+                        <p class="text-[#c0a080] font-medium mb-4 italic">University of Ghana</p>
+                        <p class="text-gray-500 text-sm leading-relaxed">A dual focus on human behavior and communication, providing the analytical foundation for effective employee relations.</p>
+                    </div>
+                </div>
+
+                <!-- Professional Cert -->
+                <div class="lg:col-span-2 p-12 bg-gray-900 rounded-[40px] mt-10 section-fade delay-300 relative overflow-hidden">
+                    <div class="absolute right-[-50px] top-[-50px] w-64 h-64 border-[40px] border-white/5 rounded-full"></div>
+                    <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+                        <div class="max-w-xl text-center md:text-left">
+                            <h3 class="text-3xl font-bold text-white mb-4 italic serif">Senior Professional in HR (SPHRi)</h3>
+                            <p class="text-gray-400 leading-relaxed text-sm">Currently advancing my professional status through the HR Certification Institute (HRCI) to master the strategic and policy-making aspects of HR management on an international scale.</p>
+                        </div>
+                        <div class="shrink-0">
+                            <div class="px-8 py-4 bg-[#c0a080] text-white text-xs font-bold uppercase tracking-widest rounded-full">Certification In Progress</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 5: PERSONAL BRAND & CONTACT -->
+    <section id="contact" class="py-32 bg-[#faf9f6] border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-24">
+                <!-- Personal Brand -->
+                <div class="section-fade">
+                    <h2 class="text-4xl font-bold serif italic mb-10 text-gray-900">Beyond the Workspace</h2>
+                    <div class="relative mb-12">
+                        <p class="text-2xl font-serif text-gray-400 leading-relaxed italic">
+                            "I believe that a great HR leader is first a student of culture and humanity."
+                        </p>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed mb-10">
+                        When I'm not strategizing for organizational growth, I am a culinary artist, a literary enthusiast, and a traveler. These passions fuel my understanding of diversity and global communication.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-5 py-2 bg-white shadow-sm border border-gray-100 rounded-full text-xs font-medium text-gray-500">Culinary Arts</span>
+                        <span class="px-5 py-2 bg-white shadow-sm border border-gray-100 rounded-full text-xs font-medium text-gray-500">Literature</span>
+                        <span class="px-5 py-2 bg-white shadow-sm border border-gray-100 rounded-full text-xs font-medium text-gray-500">Global Travel</span>
+                        <span class="px-5 py-2 bg-white shadow-sm border border-gray-100 rounded-full text-xs font-medium text-gray-500">Board Games</span>
+                    </div>
+                </div>
+
+                <!-- Contact Form / CTA -->
+                <div class="section-fade delay-200">
+                    <div class="bg-white p-10 md:p-12 rounded-[40px] shadow-2xl shadow-gray-200/50 border border-gray-50">
+                        <h3 class="text-2xl font-bold mb-8 serif">Start a Conversation</h3>
+                        <div class="space-y-6 mb-10">
+                            <a href="mailto:nuotamaby@gmail.com" class="flex items-center group p-4 hover:bg-gray-50 rounded-2xl transition-all">
+                                <div class="w-12 h-12 bg-[#c0a080]/10 rounded-xl flex items-center justify-center mr-6 text-[#c0a080] group-hover:bg-[#c0a080] group-hover:text-white transition-all">
+                                    <i class="fas fa-envelope text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] font-bold uppercase text-gray-400 tracking-widest">Email Me</p>
+                                    <p class="font-bold text-gray-900">nuotamaby@gmail.com</p>
+                                </div>
+                            </a>
+                            <a href="tel:+233245230364" class="flex items-center group p-4 hover:bg-gray-50 rounded-2xl transition-all">
+                                <div class="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center mr-6 text-gray-400 group-hover:bg-gray-900 group-hover:text-white transition-all">
+                                    <i class="fas fa-phone text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] font-bold uppercase text-gray-400 tracking-widest">Call Me</p>
+                                    <p class="font-bold text-gray-900">+233 245230364</p>
+                                </div>
+                            </a>
+                            <div class="flex items-center p-4">
+                                <div class="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center mr-6 text-gray-400">
+                                    <i class="fas fa-location-dot text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] font-bold uppercase text-gray-400 tracking-widest">Based In</p>
+                                    <p class="font-bold text-gray-900">Accra, Ghana</p>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="https://www.linkedin.com/in/jennifer-nuotama-banoeng-yakubo-8a5185108/" target="_blank" class="w-full py-5 bg-gray-900 text-white rounded-2xl flex items-center justify-center font-bold uppercase tracking-widest text-xs hover:bg-[#c0a080] transition-colors">
+                            <i class="fab fa-linkedin-in mr-3 text-lg"></i> Connect on LinkedIn
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-white border-t border-gray-100 text-center">
+        <p class="text-[10px] font-bold uppercase tracking-[0.4em] text-gray-400 mb-4">&copy; 2024 JENNIFER BANOENG-YAKUBO</p>
+        <div class="flex justify-center space-x-6 text-gray-300">
+            <a href="https://www.linkedin.com/in/jennifer-nuotama-banoeng-yakubo-8a5185108/" target="_blank" class="hover:text-gray-900 transition-colors"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="hover:text-gray-900 transition-colors"><i class="fab fa-x-twitter"></i></a>
+            <a href="#" class="hover:text-gray-900 transition-colors"><i class="fab fa-instagram"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for Scroll Animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // If it's a content pane, trigger progress bars
+                    if (entry.target.classList.contains('active') && entry.target.id.startsWith('content')) {
+                        const bars = entry.target.querySelectorAll('.metric-progress');
+                        bars.forEach(bar => {
+                            const width = bar.style.width;
+                            bar.style.width = '0';
+                            setTimeout(() => bar.style.width = width, 100);
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section-fade').forEach(el => observer.observe(el));
+
+        // Interactive Journey Switcher
+        function switchJourney(roleId) {
+            // Update nav items
+            document.querySelectorAll('.journey-nav-item').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+
+            // Update content panes
+            document.querySelectorAll('.tab-content').forEach(pane => {
+                pane.classList.remove('active');
+            });
+            const activePane = document.getElementById('content-' + roleId);
+            activePane.classList.add('active');
+
+            // Reset and trigger progress bars
+            const bars = activePane.querySelectorAll('.metric-progress');
+            bars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => bar.style.width = width, 50);
+            });
+        }
+
+        // Active Nav Link Update
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('nav-active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('nav-active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
